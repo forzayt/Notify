@@ -9,7 +9,7 @@ import {
   Trash2,
   XCircle,
 } from 'lucide-react';
-import { DeliveryStatus, HistoryItem } from '../types/notification';
+import type { DeliveryStatus, HistoryItem } from '../types/notification';
 
 interface NotificationHistoryProps {
   history: HistoryItem[];

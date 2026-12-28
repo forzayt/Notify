@@ -9,7 +9,7 @@ import {
   X,
 } from 'lucide-react';
 import { CATEGORY_META } from '../data/defaultTemplates';
-import {
+import type {
   GeneratorConfig,
   LiveToast,
   RunnerStatus,

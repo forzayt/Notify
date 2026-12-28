@@ -12,7 +12,7 @@ import {
   Square,
   VolumeX,
 } from 'lucide-react';
-import {
+import type {
   GeneratorConfig,
   NotificationMode,
   RunnerStatus,

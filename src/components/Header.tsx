@@ -8,7 +8,7 @@ import {
   Film,
   ShieldAlert,
 } from 'lucide-react';
-import { PermissionState, RunnerStatus } from '../types/notification';
+import type { PermissionState, RunnerStatus } from '../types/notification';
 
 interface HeaderProps {
   permission: PermissionState;

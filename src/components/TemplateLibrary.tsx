@@ -8,7 +8,7 @@ import {
   Trash2,
 } from 'lucide-react';
 import { CATEGORY_META } from '../data/defaultTemplates';
-import {
+import type {
   NotificationTemplate,
   TemplateCategory,
 } from '../types/notification';

@@ -8,7 +8,7 @@ import { StudioFullscreen } from './components/StudioFullscreen';
 import { TemplateLibrary } from './components/TemplateLibrary';
 import { DEFAULT_TEMPLATES } from './data/defaultTemplates';
 import { useNotificationRunner } from './hooks/useNotificationRunner';
-import {
+import type {
   GeneratorConfig,
   HistoryItem,
   NotificationTemplate,

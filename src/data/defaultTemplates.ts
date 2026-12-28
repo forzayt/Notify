@@ -1,4 +1,4 @@
-import { NotificationTemplate } from '../types/notification';
+import type { NotificationTemplate } from '../types/notification';
 
 export const DEFAULT_TEMPLATES: NotificationTemplate[] = [
   {

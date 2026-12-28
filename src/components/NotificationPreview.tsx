@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { BellRing, Monitor, Smartphone, X } from 'lucide-react';
 import { CATEGORY_META } from '../data/defaultTemplates';
-import {
+import type {
   GeneratorConfig,
   LiveToast,
   NotificationTemplate,

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import {
+import type {
   DeliveryStatus,
   GeneratorConfig,
   HistoryItem,
