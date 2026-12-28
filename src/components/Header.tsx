@@ -88,9 +88,12 @@ export const Header: React.FC<HeaderProps> = ({
           )}
 
           {permission === 'unsupported' && (
-            <div className="inline-flex items-center gap-1.5 rounded-lg border border-rose-500/30 bg-rose-500/10 px-2.5 py-1.5 text-xs font-medium text-rose-300">
-              <BellOff className="h-3.5 w-3.5" />
-              <span>API Unsupported</span>
+            <div
+              title="Browser Notification API is not supported in this browser/tab; using in-app simulation."
+              className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-500/30 bg-zinc-500/10 px-2.5 py-1.5 text-xs font-medium text-zinc-300"
+            >
+              <BellOff className="h-3.5 w-3.5 text-zinc-400" />
+              <span>OS Push N/A</span>
             </div>
           )}
 
@@ -98,15 +101,24 @@ export const Header: React.FC<HeaderProps> = ({
           <button
             type="button"
             onClick={onToggleSimulate}
-            title="Toggle between real OS push notifications and in-app visual simulation"
-            className={`inline-flex cursor-pointer items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition ${
-              simulateOnly
-                ? 'border-violet-400/40 bg-violet-500/15 text-violet-200'
-                : 'border-white/10 bg-white/5 text-zinc-300 hover:bg-white/10'
+            disabled={permission === 'unsupported'}
+            title={
+              permission === 'unsupported'
+                ? 'In-app simulation is active because OS notifications are unsupported in this browser'
+                : 'Toggle between real OS push notifications and in-app visual simulation'
+            }
+            className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition ${
+              permission === 'unsupported'
+                ? 'cursor-not-allowed border-violet-400/30 bg-violet-500/10 text-violet-200/80'
+                : simulateOnly
+                  ? 'cursor-pointer border-violet-400/40 bg-violet-500/15 text-violet-200'
+                  : 'cursor-pointer border-white/10 bg-white/5 text-zinc-300 hover:bg-white/10'
             }`}
           >
             <Eye className="h-3.5 w-3.5" />
-            <span>{simulateOnly ? 'Sim Mode' : 'Live OS'}</span>
+            <span>
+              {permission === 'unsupported' || simulateOnly ? 'Sim Mode' : 'Live OS'}
+            </span>
           </button>
 
           {/* Studio Fullscreen Mode */}

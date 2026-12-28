@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Bell, ShieldAlert } from 'lucide-react';
+import { Bell, Info, ShieldAlert } from 'lucide-react';
 import { GeneratorControls } from './components/GeneratorControls';
 import { Header } from './components/Header';
 import { NotificationHistory } from './components/NotificationHistory';
@@ -45,8 +45,18 @@ function loadTemplates(): NotificationTemplate[] {
 export function App() {
   const [config, setConfig] = useState<GeneratorConfig>(INITIAL_CONFIG);
   const [templates, setTemplates] = useState<NotificationTemplate[]>(loadTemplates);
-  const [simulateOnly, setSimulateOnly] = useState(false);
+  const [simulateOnly, setSimulateOnly] = useState(() => {
+    if (typeof window === 'undefined' || !('Notification' in window)) {
+      return true;
+    }
+    return false;
+  });
   const [isStudioOpen, setIsStudioOpen] = useState(false);
+
+  const isIOS =
+    typeof navigator !== 'undefined' &&
+    (/iPad|iPhone|iPod/.test(navigator.userAgent) ||
+      (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1));
 
   useEffect(() => {
     try {
@@ -195,6 +205,28 @@ export function App() {
             >
               Switch to Sim Mode
             </button>
+          </div>
+        )}
+
+        {permission === 'unsupported' && (
+          <div className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-indigo-500/25 bg-indigo-500/10 px-4 py-3.5">
+            <div className="flex items-start gap-3">
+              <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-indigo-500/20 text-indigo-300">
+                <Info className="h-4 w-4" />
+              </div>
+              <div>
+                <p className="text-xs font-semibold text-white">
+                  {isIOS
+                    ? 'OS Push is unavailable in iOS browser tabs'
+                    : 'Browser Notification API is unavailable here'}
+                </p>
+                <p className="mt-0.5 text-xs leading-relaxed text-indigo-200/80">
+                  {isIOS
+                    ? 'On iPhone/iPad, Chrome and other browsers cannot trigger OS push notifications directly. Apple only supports Web Push in Safari (iOS 16.4+) after tapping Share → Add to Home Screen. Running in In-App Sim Mode so previews, timers, and history still work.'
+                    : 'This browser or context does not expose the Notification API. Running in In-App Sim Mode so previews, timers, and history still work.'}
+                </p>
+              </div>
+            </div>
           </div>
         )}
 
